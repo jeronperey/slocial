@@ -24,6 +24,13 @@ interface FilterPanelProps {
 export function FilterPanel({ filters, onApply, onClose }: FilterPanelProps) {
   const [draft, setDraft] = useState<Filters>(filters);
 
+  // The chips above stay tappable while the panel is open, so mirror their changes here.
+  const [chipCategories, setChipCategories] = useState(filters.categories);
+  if (chipCategories !== filters.categories) {
+    setChipCategories(filters.categories);
+    setDraft({ ...draft, categories: filters.categories });
+  }
+
   // Escape closes the panel without applying.
   useEffect(() => {
     if (!onClose) return;
